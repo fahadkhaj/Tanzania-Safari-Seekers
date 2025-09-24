@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanzania Safari Seekers | Your Ultimate African Adventure</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+
+    <style>
+        /* --- Color Themes & Global Styles --- */
+        :root {
+            /* Dark Theme: Forest & Gold (Default) */
+            --bg-primary: #1A3A3A;     /* Rich Forest Green */
+            --bg-secondary: #142E2E;   /* Deeper Forest Green */
+            --bg-tertiary: #2E4F4F;     /* Lighter Forest Green */
+            --bg-primary-rgb: 26, 58, 58;
+            --text-primary: #F4E8B4;   /* Vivid Savanna Gold */
+            --text-secondary: #AEC3B0; /* Muted Green-Gray */
+            --accent-primary: #F4E8B4; /* Vivid Savanna Gold */
+            --accent-hover: #FFFFFF;
+            --border-color: #2E4F4F;
+        }
+        .light-theme {
+            /* Light Theme: Sun-Drenched Savanna */
+            --bg-primary: #F4E8B4;     /* Vivid Savanna Gold */
+            --bg-secondary: #FFFFFF;   /* Pure White for contrast */
+            --bg-tertiary: #EAE2BE;     /* Muted Gold */
+            --bg-primary-rgb: 244, 232, 180;
+            --text-primary: #1A3A3A;   /* Rich Forest Green */
+            --text-secondary: #52796F; /* Lighter Forest Green */
+            --accent-primary: #1A3A3A; /* Rich Forest Green */
+            --accent-hover: #0a1f1f;
+            --border-color: #D8CF9A;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif; background-color: var(--bg-primary);
+            color: var(--text-primary); transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        .glassmorphism {
+            background-color: rgba(var(--bg-primary-rgb), 0.7); backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(var(--text-primary), 0.1);
+        }
+        /* Styling for Typed.js cursor */
+        .typed-cursor {
+            color: var(--accent-primary);
+            opacity: 1;
+            animation: typedjsBlink 0.7s infinite;
+        }
+        @keyframes typedjsBlink { 50% { opacity: 0.0; } }
+
+        /* --- Animations & Transforms --- */
+        .ken-burns { animation: ken-burns-animation 20s infinite; }
+        .subtle-fade-in-up { animation: subtle-fade-in-up 1s ease-out forwards; opacity: 0; }
+        @keyframes subtle-fade-in-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in-down { animation: fade-in-down 1s ease-out forwards; }
+        .animate-fade-in-up { animation: fade-in-up 1s ease-out 0.5s forwards; opacity: 0; }
+        .animate-pulse-slow { animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes fade-in-down { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fade-in-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes ken-burns-animation { 0% { transform: scale(1) translate(0, 0); } 50% { transform: scale(1.1) translate(-5px, 5px); } 100% { transform: scale(1) translate(0, 0); } }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-[var(--bg-primary)] text-[var(--text-primary)]" x-data="{}">
+
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-xl lg:text-2xl font-bold tracking-wider font-orbitron flex items-center text-[var(--text-primary)]">
+                <img src="C:\Users\Hp\Downloads\TSS Logo Improved\1.png" alt="Company Logo" class="h-10 w-10 mr-2 rounded-full border-2 border-[var(--accent-primary)]">
+                <span>TANZANIA <span class="text-[var(--accent-primary)]">SAFARI</span> SEEKERS</span>
+            </a>
+            <div id="desktop-menu" class="hidden md:flex items-center space-x-6">
+                <a href="#tours" class="text-[var(--text-primary)] hover:text-[var(--accent-hover)] transition-colors duration-300 relative group">Safari Packages<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[var(--accent-primary)] transition-all duration-300 group-hover:w-full"></span></a>
+                <a href="#planning" class="text-[var(--text-primary)] hover:text-[var(--accent-hover)] transition-colors duration-300 relative group">Plan Your Trip<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[var(--accent-primary)] transition-all duration-300 group-hover:w-full"></span></a>
+                <a href="#why-us" class="text-[var(--text-primary)] hover:text-[var(--accent-hover)] transition-colors duration-300 relative group">Why Us<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[var(--accent-primary)] transition-all duration-300 group-hover:w-full"></span></a>
+                <a href="#gallery" class="text-[var(--text-primary)] hover:text-[var(--accent-hover)] transition-colors duration-300 relative group">Gallery<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[var(--accent-primary)] transition-all duration-300 group-hover:w-full"></span></a>
+                <a href="admin.html" class="text-[var(--text-primary)] hover:text-[var(--accent-hover)] transition-colors duration-300 relative group">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 19.5a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.5a1.5 1.5 0 01-.001-2.25z" />
+                    </svg>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[var(--accent-primary)] transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <button id="theme-toggle" class="p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[var(--bg-primary)] focus:ring-[var(--accent-primary)]"><svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[var(--text-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg><svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden text-[var(--text-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg></button>
+                <a href="#booking" class="bg-[var(--accent-primary)] text-[var(--bg-primary)] font-bold py-2 px-6 rounded-full hover:bg-[var(--accent-hover)] hover:text-white transition-all duration-300 transform hover:scale-105 shadow-lg shadow-black/20">Book Now</a>
+            </div>
+            <div class="md:hidden flex items-center space-x-4">
+                 <button id="mobile-theme-toggle" class="p-2 rounded-full"><svg id="mobile-moon-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[var(--text-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg><svg id="mobile-sun-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden text-[var(--text-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg></button>
+                <a href="admin.html" class="text-[var(--text-primary)] hover:text-[var(--accent-hover)] transition-colors duration-300 relative group">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 19.5a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.5a1.5 1.5 0 01-.001-2.25z" />
+                    </svg>
+                </a>
+                <button id="mobile-menu-button" class="text-[var(--text-primary)] focus:outline-none"><svg id="menu-open-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg><svg id="menu-close-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden"><div class="flex flex-col items-center py-4 space-y-4"><a href="#tours" class="text-[var(--text-primary)] hover:text-[var(--accent-hover)] transition-colors duration-300 text-lg">Safari Packages</a><a href="#planning" class="text-[var(--text-primary)] hover:text-[var(--accent-hover)] transition-colors duration-300 text-lg">Plan Your Trip</a><a href="#why-us" class="text-[var(--text-primary)] hover:text-[var(--accent-hover)] transition-colors duration-300 text-lg">Why Us</a><a href="#gallery" class="text-[var(--text-primary)] hover:text-[var(--accent-hover)] transition-colors duration-300 text-lg">Gallery</a><a href="#booking" class="bg-[var(--accent-primary)] text-[var(--bg-primary)] font-bold py-3 px-8 rounded-full hover:bg-[var(--accent-hover)] hover:text-white transition-all duration-300 transform hover:scale-105 shadow-lg shadow-black/20">Book Now</a></div></div>
+    </header>
+
+    <main>
+        <section id="hero" class="h-screen flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <video autoplay muted loop playsinline class="w-full h-full object-cover">
+                    <source src="https://cdn.pexels.com/videos/9467261/a-group-of-giraffes-walking-on-a-dirt-road-9467261.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/70 to-transparent z-10"></div>
+            <div class="text-center z-20 p-4">
+                <h1 id="hero-heading" class="text-5xl md:text-7xl lg:text-8xl font-extrabold mb-4 tracking-tight text-[var(--text-primary)] text-shadow-lg font-orbitron animate-fade-in-down min-h-[100px] md:min-h-[200px]"></h1>
+                <p class="text-xl md:text-3xl font-light tracking-wider text-[var(--text-primary)] animate-fade-in-up">with <span class="font-bold text-[var(--accent-primary)]">Tanzania Safari Seekers</span></p>
+            </div>
+        </section>
+
+        <section id="tours" class="py-20 bg-[var(--bg-secondary)]">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl font-bold mb-4 font-orbitron">Signature <span class="text-[var(--accent-primary)]">Safari Packages</span></h2>
+                <p class="text-[var(--text-secondary)] mb-16 max-w-3xl mx-auto">From iconic migrations to serene beaches, our expertly crafted itineraries promise the adventure of a lifetime. Explore our most popular journeys below.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <div class="bg-[var(--bg-primary)] rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 subtle-fade-in-up">
+                        <img src="https://images.unsplash.com/photo-1589656966895-2f33e7a03434?q=80&w=800&auto=format&fit=crop" alt="Serengeti Migration" class="w-full h-56 object-cover ken-burns">
+                        <div class="p-6 text-left"><h3 class="text-2xl font-bold mb-2">Serengeti Great Migration</h3><p class="text-sm font-semibold text-[var(--text-secondary)] mb-3">7-9 Days | Northern Circuit</p><p class="mb-4">Witness the dramatic river crossings and endless plains teeming with life. The ultimate wildlife spectacle.</p><a href="#booking" class="font-bold text-[var(--accent-primary)] hover:text-[var(--accent-hover)] transition-colors">Inquire Now &rarr;</a></div>
+                    </div>
+                    <div class="bg-[var(--bg-primary)] rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 subtle-fade-in-up" style="animation-delay: 0.2s;">
+                        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=800&auto=format&fit=crop" alt="Mount Kilimanjaro" class="w-full h-56 object-cover ken-burns">
+                        <div class="p-6 text-left"><h3 class="text-2xl font-bold mb-2">Kilimanjaro Summit Trek</h3><p class="text-sm font-semibold text-[var(--text-secondary)] mb-3">6-8 Days | Lemosho or Machame Route</p><p class="mb-4">Conquer the roof of Africa. A challenging but rewarding journey through five distinct climate zones.</p><a href="#booking" class="font-bold text-[var(--accent-primary)] hover:text-[var(--accent-hover)] transition-colors">Inquire Now &rarr;</a></div>
+                    </div>
+                    <div class="bg-[var(--bg-primary)] rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 subtle-fade-in-up" style="animation-delay: 0.4s;">
+                        <img src="https://images.unsplash.com/photo-1582212497149-8d7d35a8112c?q=80&w=800&auto=format&fit=crop" alt="Zanzibar Beaches" class="w-full h-56 object-cover ken-burns">
+                        <div class="p-6 text-left"><h3 class="text-2xl font-bold mb-2">Zanzibar Beach Escape</h3><p class="text-sm font-semibold text-[var(--text-secondary)] mb-3">4-6 Days | Island Relaxation</p><p class="mb-4">Unwind on pristine white sands, explore historic Stone Town, and snorkel in turquoise waters.</p><a href="#booking" class="font-bold text-[var(--accent-primary)] hover:text-[var(--accent-hover)] transition-colors">Inquire Now &rarr;</a></div>
+                    </div>
+                     <div class="bg-[var(--bg-primary)] rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 subtle-fade-in-up">
+                        <img src="https://images.unsplash.com/photo-1589534919558-c88091b64a33?q=80&w=800&auto=format&fit=crop" alt="Ngorongoro Crater" class="w-full h-56 object-cover ken-burns">
+                        <div class="p-6 text-left"><h3 class="text-2xl font-bold mb-2">Ngorongoro & Tarangire</h3><p class="text-sm font-semibold text-[var(--text-secondary)] mb-3">4-5 Days | Northern Circuit</p><p class="mb-4">Explore the "Garden of Eden" in the Ngorongoro Crater and the elephant-rich landscapes of Tarangire.</p><a href="#booking" class="font-bold text-[var(--accent-primary)] hover:text-[var(--accent-hover)] transition-colors">Inquire Now &rarr;</a></div>
+                    </div>
+                    <div class="bg-[var(--bg-primary)] rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 subtle-fade-in-up" style="animation-delay: 0.2s;">
+                        <img src="https://images.unsplash.com/photo-1601736224248-935a96de4b7a?q=80&w=800&auto=format&fit=crop" alt="Southern Tanzania" class="w-full h-56 object-cover ken-burns">
+                        <div class="p-6 text-left"><h3 class="text-2xl font-bold mb-2">Wild Southern Circuit</h3><p class="text-sm font-semibold text-[var(--text-secondary)] mb-3">8-10 Days | Ruaha & Nyerere NP</p><p class="mb-4">Discover the remote and untouched wilderness of Southern Tanzania, perfect for seasoned safari-goers.</p><a href="#booking" class="font-bold text-[var(--accent-primary)] hover:text-[var(--accent-hover)] transition-colors">Inquire Now &rarr;</a></div>
+                    </div>
+                    <div class="bg-[var(--bg-primary)] rounded-lg shadow-xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 subtle-fade-in-up" style="animation-delay: 0.4s;">
+                        <img src="https://images.unsplash.com/photo-1623953589995-175a59325f6e?q=80&w=800&auto=format&fit=crop" alt="Chimpanzee Trekking" class="w-full h-56 object-cover ken-burns">
+                        <div class="p-6 text-left"><h3 class="text-2xl font-bold mb-2">Chimpanzee Trekking</h3><p class="text-sm font-semibold text-[var(--text-secondary)] mb-3">5-7 Days | Mahale or Gombe</p><p class="mb-4">An intimate wildlife experience, trekking through lush forests to observe chimpanzees in their natural habitat.</p><a href="#booking" class="font-bold text-[var(--accent-primary)] hover:text-[var(--accent-hover)] transition-colors">Inquire Now &rarr;</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="planning" class="py-20 bg-[var(--bg-primary)]">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16"><h2 class="text-4xl font-bold mb-4 font-orbitron">Plan Your <span class="text-[var(--accent-primary)]">Perfect Trip</span></h2><p class="text-[var(--text-secondary)] max-w-3xl mx-auto">Everything you need to know before you go. We handle the details so you can focus on the adventure.</p></div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    <div class="bg-[var(--bg-secondary)] p-8 rounded-lg shadow-lg"><h3 class="text-2xl font-bold mb-4">Best Time to Visit</h3><div class="space-y-4"><div><h4 class="font-bold text-[var(--accent-primary)]">June - October (Dry Season)</h4><p class="text-sm text-[var(--text-secondary)]">Peak wildlife viewing. Animals gather around water sources. Great for the Great Migration in the Serengeti.</p></div><div><h4 class="font-bold text-[var(--accent-primary)]">November - May (Wet Season)</h4><p class="text-sm text-[var(--text-secondary)]">Lush, green landscapes. Excellent for birdwatching and seeing newborn animals. Fewer crowds.</p></div></div></div>
+                    <div class="bg-[var(--bg-secondary)] p-8 rounded-lg shadow-lg"><h3 class="text-2xl font-bold mb-4">What to Pack</h3><ul class="space-y-2 text-sm text-[var(--text-secondary)] list-disc list-inside"><li>Neutral-colored clothing (khaki, tan, green)</li><li>Light layers for cool mornings/evenings</li><li>Comfortable walking shoes</li><li>Sun hat, sunglasses, and sunscreen</li><li>Binoculars and a good camera</li><li>Insect repellent with DEET</li></ul></div>
+                    <div class="bg-[var(--bg-secondary)] p-8 rounded-lg shadow-lg"><h3 class="text-2xl font-bold mb-4">Accommodation</h3><p class="text-sm text-[var(--text-secondary)] mb-4">We partner with a range of stunning lodges and tented camps to suit your style, from rustic charm to ultimate luxury.</p><div class="grid grid-cols-3 gap-2"><img src="https://images.unsplash.com/photo-1566112996963-2f46592f6794?q=80&w=200&auto=format&fit=crop" class="rounded-md aspect-square object-cover" alt="Safari Lodge"><img src="https://images.unsplash.com/photo-1600579304323-939524021799?q=80&w=200&auto=format&fit=crop" class="rounded-md aspect-square object-cover" alt="Tented Camp"><img src="https://images.unsplash.com/photo-1596420237993-9defd5b6103e?q=80&w=200&auto=format&fit=crop" class="rounded-md aspect-square object-cover" alt="Luxury Safari Tent Interior"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-us" class="py-20 bg-[var(--bg-secondary)]"><div class="container mx-auto px-6 text-center"><h2 class="text-4xl font-bold mb-4 font-orbitbon">Why Choose <span class="text-[var(--accent-primary)]">Tanzania Safari Seekers</span></h2><p class="text-[var(--text-secondary)] mb-16 max-w-3xl mx-auto">We don't just sell tours; we craft personalized, immersive experiences that connect you to the heart of Tanzania.</p><div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="group p-8"><div class="flex justify-center mb-4"><div class="p-4 rounded-full bg-[var(--bg-primary)] animate-pulse-slow"><svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-[var(--accent-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 10l-2.5 2.5M14 14l2.5-2.5" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 16v-2m8-8h-2M4 12H2" /></svg></div></div><h3 class="text-2xl font-bold mb-3">Expert Local Guides</h3><p class="text-[var(--text-secondary)]">Our guides are our greatest asset. Born and raised in Tanzania, they possess an unparalleled knowledge of the ecosystems, wildlife, and culture.</p></div>
+            <div class="group p-8"><div class="flex justify-center mb-4"><div class="p-4 rounded-full bg-[var(--bg-primary)] animate-pulse-slow"><svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-[var(--accent-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V12a1 1 0 011-1h16a1 1 0 011 1v4.382a1 1 0 01-.553.894L15 20M9 12V4a1 1 0 011-1h4a1 1 0 011 1v8" /><path stroke-linecap="round" stroke-linejoin="round" d="M19 16H5m14 0a2 2 0 100-4 2 2 0 000 4zM5 16a2 2 0 100-4 2 2 0 000 4z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 12H9m3 0h3" /></svg></div></div><h3 class="text-2xl font-bold mb-3">Custom-Fitted Fleet</h3><p class="text-[var(--text-secondary)]">Travel in comfort and safety. Our modern 4x4 vehicles are equipped with pop-up roofs for optimal game viewing, charging stations, and a cooler.</p></div>
+            <div class="group p-8"><div class="flex justify-center mb-4"><div class="p-4 rounded-full bg-[var(--bg-primary)] animate-pulse-slow"><svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-[var(--accent-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16.67a15.89 15.89 0 002.738 1.207 15.89 15.89 0 005.524 0A15.89 15.89 0 0019 16.67M12 21a9 9 0 100-18 9 9 0 000 18z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 12l3.536 3.536M9.464 9.464L12 12" /></svg></div></div><h3 class="text-2xl font-bold mb-3">Sustainable & Ethical</h3><p class="text-[var(--text-secondary)]">We are committed to responsible tourism. We support local communities and practice conservation to protect Tanzania's natural heritage for generations to come.</p></div>
+        </div></div></section>
+        
+        <section id="guides" class="py-20 bg-[var(--bg-primary)]">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16"><h2 class="text-4xl font-bold mb-4 font-orbitron">Meet Our <span class="text-[var(--accent-primary)]">Expert Guides</span></h2><p class="text-[var(--text-secondary)] max-w-3xl mx-auto">The heart and soul of your safari. Our guides are more than drivers; they are passionate naturalists, storytellers, and your key to unlocking the secrets of the bush.</p></div>
+                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center"><img class="w-40 h-40 rounded-full mx-auto mb-4 object-cover border-4 border-[var(--border-color)]" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400&auto=format&fit=crop" alt="Guide Joseph"><h3 class="text-xl font-bold">Joseph M.</h3><p class="text-[var(--text-secondary)]">Lead Guide & Birding Expert</p></div>
+                    <div class="text-center"><img class="w-40 h-40 rounded-full mx-auto mb-4 object-cover border-4 border-[var(--border-color)]" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop" alt="Guide Daniel"><h3 class="text-xl font-bold">Daniel K.</h3><p class="text-[var(--text-secondary)]">Cultural Specialist & Photographer</p></div>
+                    <div class="text-center"><img class="w-40 h-40 rounded-full mx-auto mb-4 object-cover border-4 border-[var(--border-color)]" src="https://images.unsplash.com/photo-1610216705422-caa3fcb6d158?q=80&w=400&auto=format&fit=crop" alt="Guide Samwel"><h3 class="text-xl font-bold">Samwel S.</h3><p class="text-[var(--text-secondary)]">Kilimanjaro Chief Guide</p></div>
+                    <div class="text-center"><img class="w-40 h-40 rounded-full mx-auto mb-4 object-cover border-4 border-[var(--border-color)]" src="https://images.unsplash.com/photo-1530785602389-07594beb8b73?q=80&w=400&auto=format&fit=crop" alt="Guide Grace"><h3 class="text-xl font-bold">Grace L.</h3><p class="text-[var(--text-secondary)]">Family Safari Specialist</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="py-20 bg-[var(--bg-secondary)]">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl font-bold mb-4 font-orbitron">Explore <span class="text-[var(--accent-primary)]">Tanzania</span></h2>
+                <p class="text-[var(--text-secondary)] mb-12 max-w-3xl mx-auto">From the endless plains of the Serengeti to the majestic peaks of Kilimanjaro, these images capture the magic of our beautiful country.</p>
+                <div id="image-gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="py-20 bg-[var(--bg-primary)] relative"><div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image: url('https://images.unsplash.com/photo-1604937455095-ba23a4ba4380?q=80&w=1974&auto=format&fit=crop');"></div><div class="container mx-auto px-6 text-center relative z-10"><h2 class="text-4xl font-bold mb-12 font-orbitron">Stories From The <span class="text-[var(--accent-primary)]">Wild</span></h2><div id="testimonial-container" class="relative max-w-3xl mx-auto h-80"></div><div id="testimonial-dots" class="flex justify-center mt-8"></div></div></section>
+        
+        <section id="faq" class="py-20 bg-[var(--bg-secondary)]">
+            <div class="container mx-auto px-6 max-w-4xl">
+                 <div class="text-center mb-16"><h2 class="text-4xl font-bold mb-4 font-orbitron">Frequently Asked <span class="text-[var(--accent-primary)]">Questions</span></h2><p class="text-[var(--text-secondary)]">Your questions, answered. If you don't find what you're looking for, please don't hesitate to contact us.</p></div>
+                 <div class="space-y-4" x-data="{ open: 1 }">
+                    <div class="bg-[var(--bg-primary)] rounded-lg"><h3 @click="open = (open === 1 ? 0 : 1)" class="flex justify-between items-center cursor-pointer p-5 font-bold"><span class="text-lg">Is Tanzania a safe country to visit for a safari?</span><svg :class="{'rotate-180': open === 1}" class="w-6 h-6 transform transition-transform duration-300 text-[var(--accent-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></h3><div x-show="open === 1" x-cloak x-collapse class="p-5 pt-0 text-[var(--text-secondary)]"><p>Absolutely. Tanzania is one of Africa's safest and most stable countries. Tourism is a vital part of the economy, and the Tanzanian people are known for their warm hospitality. We take every precaution, including experienced guides and well-maintained vehicles, to ensure your safety and comfort throughout your journey.</p></div></div>
+                    <div class="bg-[var(--bg-primary)] rounded-lg"><h3 @click="open = (open === 2 ? 0 : 2)" class="flex justify-between items-center cursor-pointer p-5 font-bold"><span class="text-lg">What vaccinations do I need?</span><svg :class="{'rotate-180': open === 2}" class="w-6 h-6 transform transition-transform duration-300 text-[var(--accent-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></h3><div x-show="open === 2" x-cloak x-collapse class="p-5 pt-0 text-[var(--text-secondary)]"><p>We strongly recommend consulting your doctor or a travel clinic 4-6 weeks before your departure. Common recommendations include Yellow Fever (required if arriving from a risk area), Tetanus, and Hepatitis A & B. Anti-malarial medication is also highly recommended.</p></div></div>
+                    <div class="bg-[var(--bg-primary)] rounded-lg"><h3 @click="open = (open === 3 ? 0 : 3)" class="flex justify-between items-center cursor-pointer p-5 font-bold"><span class="text-lg">How much should I budget for tipping?</span><svg :class="{'rotate-180': open === 3}" class="w-6 h-6 transform transition-transform duration-300 text-[var(--accent-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></h3><div x-show="open === 3" x-cloak x-collapse class="p-5 pt-0 text-[var(--text-secondary)]"><p>Tipping is customary and greatly appreciated as a recognition of excellent service. We suggest budgeting around $10-$15 USD per guest per day for your safari guide, and smaller amounts for lodge staff. We will provide a detailed tipping guideline with your final travel documents.</p></div></div>
+                 </div>
+            </div>
+        </section>
+
+        <section id="booking" class="py-20 bg-[var(--bg-primary)]"><div class="container mx-auto px-6"><div class="text-center"><h2 class="text-4xl font-bold mb-4 font-orbitron">Start Your <span class="text-[var(--accent-primary)]">Adventure</span></h2><p class="text-[var(--text-secondary)] mb-12 max-w-3xl mx-auto">Your journey of a lifetime is just a few clicks away. Fill out the form, and our safari experts will be in touch to craft your personalized itinerary.</p></div><div class="max-w-2xl mx-auto bg-[var(--bg-secondary)] p-8 rounded-lg shadow-2xl border border-[var(--border-color)]"><form id="booking-form" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6"><input type="text" id="full-name" placeholder="Full Name" required class="w-full bg-[var(--bg-tertiary)] text-[var(--text-primary)] p-3 rounded-md border border-[var(--border-color)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all"><input type="email" id="email" placeholder="Email Address" required class="w-full bg-[var(--bg-tertiary)] text-[var(--text-primary)] p-3 rounded-md border border-[var(--border-color)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all"></div>
+            <select id="safari-interest" required class="w-full bg-[var(--bg-tertiary)] text-[var(--text-primary)] p-3 rounded-md border border-[var(--border-color)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all"><option value="">Which Safari interests you?...</option><option value="serengeti">Serengeti Great Migration</option><option value="kilimanjaro">Kilimanjaro Summit Trek</option><option value="zanzibar">Zanzibar Beach Escape</option><option value="ngorongoro-tarangire">Ngorongoro & Tarangire</option><option value="southern">Wild Southern Circuit</option><option value="chimpanzee">Chimpanzee Trekking</option><option value="custom">Build a Custom Trip</option></select>
+            <div class="relative"><input id="booking-date" type="text" placeholder="Preferred Travel Dates (e.g., Sept 2025)" required class="w-full bg-[var(--bg-tertiary)] text-[var(--text-primary)] p-3 rounded-md border border-[var(--border-color)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all"><div id="date-suggestion" class="absolute bottom-full left-0 mb-2 w-full bg-[var(--bg-primary)] text-[var(--text-secondary)] text-sm p-3 rounded-md hidden"><span class="font-bold">Pro Tip:</span> Best time for migration viewing is June-October. For lush scenery, consider March-May.</div></div>
+            <textarea id="message" placeholder="Tell us about your dream trip! (Number of travelers, interests, special requests, etc.)" rows="4" class="w-full bg-[var(--bg-tertiary)] text-[var(--text-primary)] p-3 rounded-md border border-[var(--border-color)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all"></textarea>
+            <button type="submit" class="w-full bg-[var(--accent-primary)] text-[var(--bg-primary)] font-bold py-3 px-6 rounded-full hover:bg-[var(--accent-hover)] hover:text-white transition-all duration-300 transform hover:scale-105 shadow-lg shadow-black/30">Send Inquiry</button>
+            <p id="submission-message" class="text-center text-[var(--accent-primary)] transition-opacity duration-300 opacity-0"></p>
+        </form></div></section>
+    </main>
+    
+    <div id="image-modal" class="fixed inset-0 z-[100] bg-black/80 hidden flex items-center justify-center p-4">
+        <div class="relative max-w-4xl mx-auto">
+            <button id="close-modal" class="absolute top-4 right-4 text-white text-3xl font-bold">&times;</button>
+            <img id="modal-image" src="" alt="" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl">
+            <div id="modal-caption" class="mt-4 text-center text-lg font-bold text-white"></div>
+        </div>
+    </div>
+
+    <footer class="bg-gradient-to-r from-[var(--bg-secondary)] via-[var(--bg-primary)] to-[var(--bg-secondary)] text-[var(--text-secondary)] py-12"><div class="container mx-auto px-6 text-center"><div class="text-3xl font-bold text-[var(--text-primary)] tracking-wider mb-4 font-orbitron">TANZANIA <span class="text-[var(--accent-primary)]">SAFARI</span> SEEKERS</div><p class="mb-6">Experience the wild. Embrace the luxury. Create your story.</p><div class="flex justify-center space-x-6 mb-8">
+        <a href="#" class="hover:text-[var(--accent-primary)] transition-colors duration-300 transform hover:scale-125"><svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.85s.012-3.584.07-4.85c.149-3.227 1.664-4.771 4.919-4.919C8.416 2.175 8.796 2.163 12 2.163m0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98C15.667.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg></a>
+        <a href="#" class="hover:text-[var(--accent-primary)] transition-colors duration-300 transform hover:scale-125"><svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616v.064c0 2.299 1.634 4.217 3.797 4.66-1.13.308-2.323.343-3.498.133.606 1.956 2.358 3.379 4.44 3.416-2.03 1.59-4.57 2.44-7.29 2.04 2.169 1.387 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+         <a href="#" class="hover:text-[var(--accent-primary)] transition-colors duration-300 transform hover:scale-125"><svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg></a>
+    </div><p class="text-sm">&copy; <span id="year"></span> Tanzania Safari Seekers. All Rights Reserved.</p></div></footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Content data to link to admin page ---
+            const initialContent = {
+                'hero-heading': 'Discover Africa, Your Adventure Awaits, Experience the Wild, Create Your Story',
+                'safari-packages': 'From iconic migrations to serene beaches, our expertly crafted itineraries promise the adventure of a lifetime. Explore our most popular journeys below.',
+                'planning-intro': 'Everything you need to know before you go. We handle the details so you can focus on the adventure.',
+                'why-us-intro': "We don't just sell tours; we craft personalized, immersive experiences that connect you to the heart of Tanzania.",
+                'guides-intro': 'The heart and soul of your safari. Our guides are more than drivers; they are passionate naturalists, storytellers, and your key to unlocking the secrets of the bush.',
+                'faq-1': 'Absolutely. Tanzania is one of Africa\'s safest and most stable countries. Tourism is a vital part of the economy, and the Tanzanian people are known for their warm hospitality. We take every precaution, including experienced guides and well-maintained vehicles, to ensure your safety and comfort throughout your journey.',
+                'faq-2': 'We strongly recommend consulting your doctor or a travel clinic 4-6 weeks before your departure. Common recommendations include Yellow Fever (required if arriving from a risk area), Tetanus, and Hepatitis A & B. Anti-malarial medication is also highly recommended.'
+            };
+            let websiteContent = JSON.parse(localStorage.getItem('websiteContent')) || initialContent;
+            
+            const initialGalleryImages = [
+                { src: "https://images.unsplash.com/photo-1547476547-8a4e1f7b1a2c?q=80&w=800&auto=format&fit=crop", caption: "Elephants in Tarangire National Park" },
+                { src: "https://images.unsplash.com/photo-1549419137-58474249a5b3?q=80&w=800&auto=format&fit=crop", caption: "Lioness in the Serengeti" },
+                { src: "https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=800&auto=format&fit=crop", caption: "Mount Kilimanjaro at sunrise" },
+                { src: "https://images.unsplash.com/photo-1558230559-86699d79679f?q=80&w=800&auto=format&fit=crop", caption: "Zebras and wildebeest migration" },
+                { src: "https://images.unsplash.com/photo-1517457211186-b48e3646f254?q=80&w=800&auto=format&fit=crop", caption: "Leopard resting on a branch" },
+                { src: "https://images.unsplash.com/photo-1582212497149-8d7d35a8112c?q=80&w=800&auto=format&fit=crop", caption: "Pristine beaches of Zanzibar" },
+                { src: "https://images.unsplash.com/photo-1534401819528-76a73a148a9d?q=80&w=800&auto=format&fit=crop", caption: "Giraffe at sunset" },
+                { src: "https://images.unsplash.com/photo-1555541604-061386150a0b?q=80&w=800&auto=format&fit=crop", caption: "Traditional Maasai village" },
+                { src: "https://images.unsplash.com/photo-1534947936669-026079c6d66e?q=80&w=800&auto=format&fit=crop", caption: "Hot air balloon over the plains" },
+                { src: "https://images.unsplash.com/photo-1594944983944-e221199a0b94?q=80&w=800&auto=format&fit=crop", caption: "Safari jeep on the savanna" },
+                { src: "https://images.unsplash.com/photo-1559880811-6415f69a5a76?q=80&w=800&auto=format&fit=crop", caption: "Cheetah in the wild" },
+                { src: "https://images.unsplash.com/photo-1554157147-384351b8c80d?q=80&w=800&auto=format&fit=crop", caption: "Hippos in a watering hole" },
+                { src: "https://images.unsplash.com/photo-1556942055-15694c965e6d?q=80&w=800&auto=format&fit=crop", caption: "Flamingos at Lake Natron" },
+                { src: "https://images.unsplash.com/photo-1579782520336-d71e21b023e9?q=80&w=800&auto=format&fit=crop", caption: "Maasai warrior portrait" },
+                { src: "https://images.unsplash.com/photo-1601736224248-935a96de4b7a?q=80&w=800&auto=format&fit=crop", caption: "Wild dogs on the hunt" },
+                { src: "https://images.unsplash.com/photo-1623953589995-175a59325f6e?q=80&w=800&auto=format&fit=crop", caption: "Chimpanzee in Mahale Mountains" },
+                { src: "https://images.unsplash.com/photo-1664402636289-42512f326176?q=80&w=800&auto=format&fit=crop", caption: "A majestic herd of buffalo" },
+                { src: "https://images.unsplash.com/photo-1610486259045-8c767f400e94?q=80&w=800&auto=format&fit=crop", caption: "Wildebeest crossing the Mara River" },
+                { src: "https://images.unsplash.com/photo-1589736465403-b5413009710f?q=80&w=800&auto=format&fit=crop", caption: "A young elephant in the brush" },
+                { src: "https://images.unsplash.com/photo-1565551227096-03f572710128?q=80&w=800&auto=format&fit=crop", caption: "A pride of lions at rest" },
+                { src: "https://images.unsplash.com/photo-1606553258597-21a4f15d2639?q=80&w=800&auto=format&fit=crop", caption: "Ngorongoro Crater scenic view" },
+            ];
+            let galleryImages = JSON.parse(localStorage.getItem('galleryImages')) || initialGalleryImages;
+
+            // --- Apply Content from Local Storage ---
+            document.querySelector('#tours p').textContent = websiteContent['safari-packages'];
+            document.querySelector('#planning p').textContent = websiteContent['planning-intro'];
+            document.querySelector('#why-us p').textContent = websiteContent['why-us-intro'];
+            document.querySelector('#guides p').textContent = websiteContent['guides-intro'];
+            
+            // --- Dynamically Build Gallery ---
+            const galleryContainer = document.getElementById('image-gallery');
+            galleryImages.forEach(img => {
+                const imgElement = document.createElement('img');
+                imgElement.className = 'w-full h-full object-cover rounded-lg shadow-md transform hover:scale-105 transition-transform duration-300 cursor-pointer';
+                imgElement.src = img.src;
+                imgElement.alt = img.caption;
+                imgElement.dataset.caption = img.caption;
+                imgElement.onclick = () => showModal(img.src, img.caption);
+                galleryContainer.appendChild(imgElement);
+            });
+            
+            // --- Image Modal Logic ---
+            const modal = document.getElementById('image-modal');
+            const modalImage = document.getElementById('modal-image');
+            const modalCaption = document.getElementById('modal-caption');
+            const closeModalBtn = document.getElementById('close-modal');
+
+            function showModal(src, caption) {
+                modalImage.src = src;
+                modalCaption.textContent = caption;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            }
+
+            closeModalBtn.addEventListener('click', () => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto'; // Re-enable scrolling
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target.id === 'image-modal') {
+                    modal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+
+            // --- Animated Hero Text (FIXED TIMING) ---
+            new Typed('#hero-heading', {
+                strings: websiteContent['hero-heading'].split(', '),
+                typeSpeed: 50,
+                backSpeed: 30,
+                backDelay: 2000,
+                loop: true,
+                smartBackspace: true,
+            });
+
+            // --- Theme Toggle Logic ---
+            const themeToggleBtns = [document.getElementById('theme-toggle'), document.getElementById('mobile-theme-toggle')];
+            const sunIcons = [document.getElementById('sun-icon'), document.getElementById('mobile-sun-icon')];
+            const moonIcons = [document.getElementById('moon-icon'), document.getElementById('mobile-moon-icon')];
+            const userTheme = localStorage.getItem('theme');
+            const systemTheme = window.matchMedia('(prefers-color-scheme: light)').matches;
+            const applyTheme = (theme) => {
+                if (theme === 'light') { document.body.classList.add('light-theme'); sunIcons.forEach(icon => icon.classList.remove('hidden')); moonIcons.forEach(icon => icon.classList.add('hidden'));
+                } else { document.body.classList.remove('light-theme'); sunIcons.forEach(icon => icon.classList.add('hidden')); moonIcons.forEach(icon => icon.classList.remove('hidden')); }
+            };
+            const toggleTheme = () => { if (document.body.classList.contains('light-theme')) { localStorage.setItem('theme', 'dark'); applyTheme('dark'); } else { localStorage.setItem('theme', 'light'); applyTheme('light'); } };
+            themeToggleBtns.forEach(btn => btn.addEventListener('click', toggleTheme));
+            applyTheme(userTheme || (systemTheme ? 'light' : 'dark'));
+
+            // --- Header & Navigation Logic ---
+            const header = document.getElementById('header');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuOpenIcon = document.getElementById('menu-open-icon');
+            const menuCloseIcon = document.getElementById('menu-close-icon');
+            window.addEventListener('scroll', () => { if (window.scrollY > 50) { header.classList.add('glassmorphism'); } else { header.classList.remove('glassmorphism'); } });
+            mobileMenuButton.addEventListener('click', () => { const isMenuOpen = !mobileMenu.classList.contains('hidden'); mobileMenu.classList.toggle('hidden'); menuOpenIcon.classList.toggle('hidden'); menuCloseIcon.classList.toggle('hidden'); mobileMenu.classList.toggle('glassmorphism', !isMenuOpen); if (!mobileMenu.classList.contains('hidden')) { header.classList.add('glassmorphism'); } else if (window.scrollY <= 50) { header.classList.remove('glassmorphism'); } });
+            document.querySelectorAll('#mobile-menu a, #desktop-menu a').forEach(link => { link.addEventListener('click', () => { if (!mobileMenu.classList.contains('hidden')) { mobileMenu.classList.add('hidden'); menuOpenIcon.classList.remove('hidden'); menuCloseIcon.classList.add('hidden'); if (window.scrollY <= 50) { header.classList.remove('glassmorphism'); } } }); });
+
+            // --- Testimonials Carousel Logic ---
+            const testimonials = [ { quote: "The most incredible journey of our lives. The attention to detail from Tanzania Safari Seekers was second to none. Joseph was the best guide we could have asked for!", name: "Alex & Jamie Thompson", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400&auto=format&fit=crop" }, { quote: "Seeing the great migration was a dream come true. Our guide made the trip unforgettable. Highly recommended!", name: "Samantha Carter", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=400&auto=format&fit=crop" }, { quote: "From the peak of Kilimanjaro to the beaches of Zanzibar, every moment was perfectly planned. Thank you for the adventure of a lifetime!", name: "David Chen", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400&auto=format&fit=crop" } ];
+            let currentTestimonial = 0;
+            const testimonialContainer = document.getElementById('testimonial-container');
+            const testimonialDotsContainer = document.getElementById('testimonial-dots');
+            function showTestimonial(index) { const testimonial = testimonials[index]; testimonialContainer.innerHTML = `<div class="absolute w-full transition-opacity duration-1000 opacity-100"><div class="flex flex-col items-center"><img src="${testimonial.image}" alt="${testimonial.name}" class="w-24 h-24 rounded-full object-cover border-4 border-[var(--accent-primary)] mb-4"><p class="text-xl italic text-[var(--text-secondary)] mb-4">"${testimonial.quote}"</p><h4 class="text-lg font-bold text-[var(--text-primary)]">- ${testimonial.name}</h4></div></div>`; document.querySelectorAll('.testimonial-dot').forEach((dot, dotIndex) => { dot.classList.toggle('bg-[var(--accent-primary)]', dotIndex === index); dot.classList.toggle('bg-[var(--border-color)]', dotIndex !== index); }); currentTestimonial = index; }
+            testimonials.forEach((_, index) => { const dot = document.createElement('button'); dot.classList.add('testimonial-dot', 'w-3', 'h-3', 'rounded-full', 'mx-2', 'transition-colors', 'duration-300'); dot.addEventListener('click', () => showTestimonial(index)); testimonialDotsContainer.appendChild(dot); });
+            setInterval(() => { showTestimonial((currentTestimonial + 1) % testimonials.length); }, 6000);
+            showTestimonial(0);
+            
+            // --- Booking Form Logic (UPDATED) ---
+            const bookingForm = document.getElementById('booking-form');
+            const bookingDate = document.getElementById('booking-date');
+            const dateSuggestion = document.getElementById('date-suggestion');
+            const submissionMessage = document.getElementById('submission-message');
+
+            bookingDate.addEventListener('focus', () => { dateSuggestion.classList.remove('hidden'); });
+            bookingDate.addEventListener('blur', () => { dateSuggestion.classList.add('hidden'); });
+            
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = {
+                    name: document.getElementById('full-name').value,
+                    email: document.getElementById('email').value,
+                    safari: document.getElementById('safari-interest').value,
+                    dates: document.getElementById('booking-date').value,
+                    message: document.getElementById('message').value,
+                    timestamp: new Date().toISOString()
+                };
+
+                // Retrieve existing requests or initialize an empty array
+                let requests = JSON.parse(localStorage.getItem('bookingRequests')) || [];
+                requests.push(formData);
+
+                // Save updated requests back to local storage
+                localStorage.setItem('bookingRequests', JSON.stringify(requests));
+
+                // Display success message
+                submissionMessage.textContent = 'Thank you for your inquiry! We will get back to you shortly.';
+                submissionMessage.classList.remove('opacity-0');
+                bookingForm.reset();
+                setTimeout(() => { submissionMessage.classList.add('opacity-0'); }, 5000);
+            });
+            
+            // --- Footer Year ---
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // --- Simulate Visitor Count ---
+            if (!localStorage.getItem('visitorCount')) {
+                localStorage.setItem('visitorCount', Math.floor(Math.random() * 500) + 100);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Tanzania Safari Seekers</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Color Themes & Global Styles --- */
+        :root {
+            /* Dark Theme: Forest & Gold (Default) */
+            --bg-primary: #1A3A3A;     /* Rich Forest Green */
+            --bg-secondary: #142E2E;   /* Deeper Forest Green */
+            --bg-tertiary: #2E4F4F;     /* Lighter Forest Green */
+            --bg-primary-rgb: 26, 58, 58;
+            --text-primary: #F4E8B4;   /* Vivid Savanna Gold */
+            --text-secondary: #AEC3B0; /* Muted Green-Gray */
+            --accent-primary: #F4E8B4; /* Vivid Savanna Gold */
+            --accent-hover: #FFFFFF;
+            --border-color: #2E4F4F;
+        }
+        .light-theme {
+            /* Light Theme: Sun-Drenched Savanna */
+            --bg-primary: #F4E8B4;     /* Vivid Savanna Gold */
+            --bg-secondary: #FFFFFF;   /* Pure White for contrast */
+            --bg-tertiary: #EAE2BE;     /* Muted Gold */
+            --bg-primary-rgb: 244, 232, 180;
+            --text-primary: #1A3A3A;   /* Rich Forest Green */
+            --text-secondary: #52796F; /* Lighter Forest Green */
+            --accent-primary: #1A3A3A; /* Rich Forest Green */
+            --accent-hover: #0a1f1f;
+            --border-color: #D8CF9A;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+    </style>
+</head>
+<body class="bg-[var(--bg-primary)] text-[var(--text-primary)]">
+
+    <div id="login-page" class="flex items-center justify-center min-h-screen">
+        <main class="w-full max-w-md p-8 mx-4 bg-[var(--bg-secondary)] rounded-lg shadow-xl border border-[var(--border-color)] text-center">
+            
+            <div class="flex flex-col items-center justify-center mb-6">
+                <img src="YOUR_IMGUR_DIRECT_LOGO_LINK_HERE" alt="Company Logo" class="h-16 w-16 mb-2 rounded-full border-4 border-[var(--accent-primary)]">
+                <h1 class="text-3xl font-bold font-orbitron text-[var(--text-primary)]">Admin <span class="text-[var(--accent-primary)]">Login</span></h1>
+            </div>
+
+            <form id="login-form" class="space-y-6">
+                <div>
+                    <input type="text" id="username" placeholder="Username" required class="w-full bg-[var(--bg-tertiary)] text-[var(--text-primary)] p-3 rounded-md border border-[var(--border-color)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all">
+                </div>
+                <div>
+                    <input type="password" id="password" placeholder="Password" required class="w-full bg-[var(--bg-tertiary)] text-[var(--text-primary)] p-3 rounded-md border border-[var(--border-color)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all">
+                </div>
+                <p id="error-message" class="text-sm text-red-400 opacity-0 transition-opacity duration-300"></p>
+                <button type="submit" class="w-full bg-[var(--accent-primary)] text-[var(--bg-primary)] font-bold py-3 px-6 rounded-full hover:bg-[var(--accent-hover)] hover:text-white transition-all duration-300 transform hover:scale-105 shadow-lg shadow-black/30">Log In</button>
+            </form>
+            
+            <a href="#" class="mt-4 inline-block text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors duration-300">Forgot Password?</a>
+        </main>
+    </div>
+
+    <div id="dashboard-page" class="min-h-screen py-20 px-6" style="display: none;">
+        <div class="container mx-auto max-w-5xl">
+            <header class="flex flex-col sm:flex-row justify-between items-center mb-12 pb-6 border-b border-[var(--border-color)]">
+                <h1 class="text-4xl sm:text-5xl font-bold font-orbitron mb-4 sm:mb-0">Admin <span class="text-[var(--accent-primary)]">Dashboard</span></h1>
+                <button id="logout-button" class="bg-red-600 text-white font-bold py-2 px-6 rounded-full hover:bg-red-700 transition-colors duration-300 shadow-lg shadow-black/20">Log Out</button>
+            </header>
+
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+                <div class="bg-[var(--bg-secondary)] p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold mb-4">Website <span class="text-[var(--accent-primary)]">Overview</span></h2>
+                    <p class="text-[var(--text-secondary)] mb-4">Key metrics to monitor performance. (Simulated Data)</p>
+                    <ul class="space-y-4">
+                        <li class="p-3 bg-[var(--bg-primary)] rounded-md flex justify-between items-center">
+                            <span>Total Daily Visitors:</span>
+                            <span id="visitor-count" class="font-bold text-[var(--accent-primary)]">0</span>
+                        </li>
+                        <li class="p-3 bg-[var(--bg-primary)] rounded-md flex justify-between items-center">
+                            <span>Bookings Sent:</span>
+                            <span id="booking-count" class="font-bold text-[var(--accent-primary)]">0</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-[var(--bg-secondary)] p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold mb-4">Update <span class="text-[var(--accent-primary)]">Content</span></h2>
+                    <p class="text-[var(--text-secondary)] mb-4">Simulate updating sections of the main website.</p>
+                    <div class="space-y-6">
+                        <select id="content-selector" class="w-full bg-[var(--bg-tertiary)] text-[var(--text-primary)] p-3 rounded-md border border-[var(--border-color)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all">
+                            <option value="hero-heading">Hero Page Heading</option>
+                            <option value="safari-packages">Safari Packages Description</option>
+                            <option value="planning-intro">Plan Your Trip Intro</option>
+                            <option value="why-us-intro">Why Us Intro</option>
+                            <option value="guides-intro">Guides Intro</option>
+                            <option value="faq-1">FAQ 1 Answer</option>
+                            <option value="faq-2">FAQ 2 Answer</option>
+                        </select>
+                        <textarea id="content-editor" rows="6" placeholder="Edit selected content here..." class="w-full bg-[var(--bg-tertiary)] text-[var(--text-primary)] p-3 rounded-md border border-[var(--border-color)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all"></textarea>
+                        <button id="update-content-btn" class="w-full bg-[var(--accent-primary)] text-[var(--bg-primary)] font-bold py-3 px-6 rounded-full hover:bg-[var(--accent-hover)] hover:text-white transition-all duration-300 transform hover:scale-105 shadow-lg shadow-black/30">
+                            Update Content
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+                <div class="bg-[var(--bg-secondary)] p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold mb-4">Image <span class="text-[var(--accent-primary)]">Manager</span></h2>
+                    <p class="text-[var(--text-secondary)] mb-4">Add new images to the gallery. (Simulated)</p>
+                    <div class="space-y-4">
+                        <input type="url" id="image-url-input" placeholder="Paste image URL (e.g., from Imgur)" class="w-full bg-[var(--bg-tertiary)] text-[var(--text-primary)] p-3 rounded-md border border-[var(--border-color)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all">
+                        <input type="text" id="image-caption-input" placeholder="Image Caption (e.g., Lion in the wild)" class="w-full bg-[var(--bg-tertiary)] text-[var(--text-primary)] p-3 rounded-md border border-[var(--border-color)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all">
+                        <button id="add-image-btn" class="w-full bg-[var(--accent-primary)] text-[var(--bg-primary)] font-bold py-3 px-6 rounded-full hover:bg-[var(--accent-hover)] hover:text-white transition-all duration-300 transform hover:scale-105 shadow-lg shadow-black/30">
+                            Add Image to Gallery
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-[var(--bg-secondary)] p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold mb-4">Requests <span class="text-[var(--accent-primary)]">& Bookings</span></h2>
+                    <p class="text-[var(--text-secondary)] mb-4">All inquiries sent from the website.</p>
+                    <div id="requests-list" class="space-y-4">
+                        <p class="text-[var(--text-secondary)]">No new requests.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script>
+        // --- Admin Dashboard State & Data (Simulated) ---
+        const loginPage = document.getElementById('login-page');
+        const dashboardPage = document.getElementById('dashboard-page');
+        const loginForm = document.getElementById('login-form');
+        const logoutButton = document.getElementById('logout-button');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const errorMessage = document.getElementById('error-message');
+
+        const contentSelector = document.getElementById('content-selector');
+        const contentEditor = document.getElementById('content-editor');
+        const updateContentBtn = document.getElementById('update-content-btn');
+        const requestsList = document.getElementById('requests-list');
+        const visitorCountEl = document.getElementById('visitor-count');
+        const bookingCountEl = document.getElementById('booking-count');
+        const imageUrlInput = document.getElementById('image-url-input');
+        const imageCaptionInput = document.getElementById('image-caption-input');
+        const addImageBtn = document.getElementById('add-image-btn');
+
+        // Initial content data (to be updated and stored in local storage)
+        let websiteContent = JSON.parse(localStorage.getItem('websiteContent')) || {
+            'hero-heading': 'Discover Africa, Your Adventure Awaits, Experience the Wild, Create Your Story',
+            'safari-packages': 'From iconic migrations to serene beaches, our expertly crafted itineraries promise the adventure of a lifetime. Explore our most popular journeys below.',
+            'planning-intro': 'Everything you need to know before you go. We handle the details so you can focus on the adventure.',
+            'why-us-intro': "We don't just sell tours; we craft personalized, immersive experiences that connect you to the heart of Tanzania.",
+            'guides-intro': 'The heart and soul of your safari. Our guides are more than drivers; they are passionate naturalists, storytellers, and your key to unlocking the secrets of the bush.',
+            'faq-1': 'Absolutely. Tanzania is one of Africa\'s safest and most stable countries. Tourism is a vital part of the economy, and the Tanzanian people are known for their warm hospitality. We take every precaution, including experienced guides and well-maintained vehicles, to ensure your safety and comfort throughout your journey.',
+            'faq-2': 'We strongly recommend consulting your doctor or a travel clinic 4-6 weeks before your departure. Common recommendations include Yellow Fever (required if arriving from a risk area), Tetanus, and Hepatitis A & B. Anti-malarial medication is also highly recommended.'
+        };
+
+        // --- Core Functions ---
+        function loadRequests() {
+            const requests = JSON.parse(localStorage.getItem('bookingRequests')) || [];
+            bookingCountEl.textContent = requests.length;
+
+            if (requests.length === 0) {
+                requestsList.innerHTML = '<p class="text-[var(--text-secondary)]">No new requests.</p>';
+                return;
+            }
+
+            requestsList.innerHTML = '';
+            requests.forEach(req => {
+                const reqItem = document.createElement('div');
+                reqItem.className = 'p-4 bg-[var(--bg-primary)] rounded-md space-y-2 border-l-4 border-[var(--accent-primary)]';
+                reqItem.innerHTML = `
+                    <p class="text-sm font-bold">${req.name} (${req.email})</p>
+                    <p class="text-xs text-[var(--text-secondary)]">Safari: ${req.safari} | Dates: ${req.dates}</p>
+                    <p class="text-xs text-[var(--text-secondary)]">Message: ${req.message}</p>
+                    <p class="text-xs text-right text-[var(--text-secondary)]">${new Date(req.timestamp).toLocaleDateString()}</p>
+                `;
+                requestsList.appendChild(reqItem);
+            });
+        }
+
+        function loadContent() {
+            const selectedSection = contentSelector.value;
+            contentEditor.value = websiteContent[selectedSection];
+        }
+
+        // --- Event Listeners ---
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // WARNING: DEMO ONLY - Not for production use.
+            const username = usernameInput.value;
+            const password = passwordInput.value;
+
+            if (username === 'admin' && password === 'password123') {
+                loginPage.style.display = 'none';
+                dashboardPage.style.display = 'block';
+                errorMessage.classList.add('opacity-0');
+                usernameInput.value = '';
+                passwordInput.value = '';
+                
+                // Initialize dashboard data on successful login
+                visitorCountEl.textContent = localStorage.getItem('visitorCount') || '0';
+                loadRequests();
+                loadContent();
+            } else {
+                errorMessage.textContent = 'Invalid username or password.';
+                errorMessage.classList.remove('opacity-0');
+            }
+        });
+
+        logoutButton.addEventListener('click', function() {
+            dashboardPage.style.display = 'none';
+            loginPage.style.display = 'flex';
+        });
+
+        contentSelector.addEventListener('change', loadContent);
+
+        updateContentBtn.addEventListener('click', function() {
+            const selectedSection = contentSelector.value;
+            websiteContent[selectedSection] = contentEditor.value;
+            localStorage.setItem('websiteContent', JSON.stringify(websiteContent));
+            alert('Content updated successfully! (Data saved to local storage)');
+        });
+
+        addImageBtn.addEventListener('click', function() {
+            const imageUrl = imageUrlInput.value.trim();
+            const imageCaption = imageCaptionInput.value.trim();
+            if (imageUrl && imageCaption) {
+                let galleryImages = JSON.parse(localStorage.getItem('galleryImages')) || [];
+                galleryImages.push({ src: imageUrl, caption: imageCaption });
+                localStorage.setItem('galleryImages', JSON.stringify(galleryImages));
+                alert('Image added to gallery! (Data saved to local storage)');
+                imageUrlInput.value = '';
+                imageCaptionInput.value = '';
+            } else {
+                alert('Please enter both a valid image URL and a caption.');
+            }
+        });
+
+        // Initial load for the requests and content (if already logged in, though this is a demo)
+        document.addEventListener('DOMContentLoaded', () => {
+             loadRequests();
+        });
+
+    </script>
+</body>
+</html>
